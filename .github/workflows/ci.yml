@@ -2,15 +2,15 @@ name: Script Workflow (Lint, Security, Test, Env)
 
 # Trigger Ketika ada push dan pull request di branch 'main'
 on:
-	push:
-		branches: [ main ]
-	pull_request:
-		branches: [ main ]
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
 jobs:
-	build-and-test:
-		runs-on: ubuntu-latest
-		permissions:
-			contents: read
+  build-and-test:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
       security-events: write
 
     # define env variables
@@ -22,27 +22,27 @@ jobs:
       uses: actions/checkout@v4
 
     - name: Ensure Script is executable
-      run: chmod +x ~/scripts/script-mjs12.sh
+      run: chmod +x ../../dutaa.sh
 
     - name: Install Shellcheck
       run: sudo apt-get update && sudo apt-get install -y shellcheck
 
     - name: Lint Script with Shellcheck
-      run: shellcheck ~/scripts/script-mjs12.sh
+      run: shellcheck ../../dutaa.sh
 
     # Security Stage (using Flawfinder)
     - name: Install Flawfinder
       run: sudo apt-get install -y flawfinder
 
     - name: Run Flawfinder Security Scan
-      run: flawfinder ~/scripts/script-mjs12.sh
+      run: flawfinder ../../dutaa.sh
 
       # Test Stage
       - name: Show Test Message
         run: echo "Running tests for the script..."
 
       - name: Execute Script 
-        run: ~/scripts/script-mjs12.sh
+        run: ../../dutaa.sh
 
   package-and-deploy:
     needs: build-and-test

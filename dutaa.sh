@@ -1,5 +1,5 @@
 #! /bin/bash
-# ./scripts/script-mjs12.sh
+# ./scripts/dutaa.sh
 
 echo "====== Scripts Start ======"
 
