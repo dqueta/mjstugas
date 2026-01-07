@@ -1,11 +1,11 @@
 name: Script Workflow (Lint, Security, Test, Env)
 
-# Trigger Ketika ada push dan pull request di branch 'main'
 on:
   push:
     branches: [ main ]
   pull_request:
     branches: [ main ]
+
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
@@ -13,36 +13,34 @@ jobs:
       contents: read
       security-events: write
 
-    # define env variables
     env:
       REQUIRED_VAR: "workflow_value"
 
     steps:
-    - name: Checkout repository code
-      uses: actions/checkout@v4
+      - name: Checkout repository code
+        uses: actions/checkout@v4
 
-    - name: Ensure Script is executable
-      run: chmod +x ../../dutaa.sh
+      - name: Ensure Script is executable
+        run: chmod +x ./dutaa.sh
 
-    - name: Install Shellcheck
-      run: sudo apt-get update && sudo apt-get install -y shellcheck
+      - name: Install Shellcheck
+        run: sudo apt-get update && sudo apt-get install -y shellcheck
 
-    - name: Lint Script with Shellcheck
-      run: shellcheck ../../dutaa.sh
+      - name: Lint Script with Shellcheck
+        run: shellcheck ./dutaa.sh
 
-    # Security Stage (using Flawfinder)
-    - name: Install Flawfinder
-      run: sudo apt-get install -y flawfinder
+      - name: Install Flawfinder
+        run: sudo apt-get install -y flawfinder
 
-    - name: Run Flawfinder Security Scan
-      run: flawfinder ../../dutaa.sh
+      - name: Run Flawfinder Security Scan
+        run: flawfinder ./dutaa.sh
 
       # Test Stage
       - name: Show Test Message
         run: echo "Running tests for the script..."
 
-      - name: Execute Script 
-        run: ../../dutaa.sh
+      - name: Execute Script
+        run: ./dutaa.sh
 
   package-and-deploy:
     needs: build-and-test
@@ -53,17 +51,18 @@ jobs:
       actions: write
 
     steps:
-    - name: Checkout repository code
-      uses: actions/checkout@v4
+      - name: Checkout repository code
+        uses: actions/checkout@v4
 
-   - name: Install Zip Utility
-      run: sudo apt-get update && sudo apt-get install -y zip
+      - name: Install Zip Utility
+        run: sudo apt-get update && sudo apt-get install -y zip
 
-    - name: Create a deployable ZIP archive
-      run: zip -r workflow_script_package.zip ~/scripts/script-mjs12.sh
+      - name: Create a deployable ZIP archive
+        run: zip -r workflow_script_package.zip dutaa.sh
 
-    - name: Upload ZIP file as a workflow artifact
-      uses: actions/upload-artifact@v4
-      with:
-        name: script-artifact
-        path: workflow_script_package.zip
+      - name: Upload ZIP file as a workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: script-artifact
+          path: workflow_script_package.zip
+
